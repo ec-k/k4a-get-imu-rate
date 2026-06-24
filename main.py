@@ -18,7 +18,7 @@ def main() -> None:
     while True:
         try:
             imu = playback.get_next_imu_sample()
-            timestamps.append(imu["acc_timestamp_usec"])
+            timestamps.append(imu["acc_timestamp"])
         except EOFError:
             break
 
