@@ -1,4 +1,5 @@
 import argparse
+import statistics
 import sys
 
 from pyk4a import PyK4APlayback
@@ -28,10 +29,14 @@ def main() -> None:
         print("error: not enough IMU samples", file=sys.stderr)
         sys.exit(1)
 
-    duration_sec = (timestamps[-1] - timestamps[0]) / 1e6
-    rate = (len(timestamps) - 1) / duration_sec
+    # Compute instantaneous rates (Hz) from consecutive timestamp intervals (us)
+    rates = [1e6 / (timestamps[i + 1] - timestamps[i]) for i in range(len(timestamps) - 1)]
 
-    print(f"{rate:.2f}")
+    mean_rate = statistics.mean(rates)
+    std_rate = statistics.stdev(rates)
+
+    print(f"mean: {mean_rate:.2f} Hz")
+    print(f"std:  {std_rate:.2f} Hz")
 
 
 if __name__ == "__main__":
